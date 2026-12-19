@@ -1,0 +1,29 @@
+<script>
+    let balance = 50000;
+
+    while (true) {
+
+        alert("Balance: " + balance);
+
+        let choice = prompt("1. Withdraw\n2. Exit");
+
+        if (choice == "2") {
+            alert("Thank you!");
+            break;
+        }
+
+        let amount = Number(prompt("Enter amount:"));
+
+        if (amount > balance) {
+            alert("Not enough money");
+        } else {
+            balance = balance - amount;
+            alert("Taken successfully. Balance: " + balance);
+        }
+
+        if (balance == 0) {
+            alert("Balance is 0. Stop.");
+            break;
+        }
+    }
+</script>

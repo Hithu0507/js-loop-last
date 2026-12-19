@@ -1,0 +1,56 @@
+<script>
+    // Required fields
+let requiredFields = ["Name", "Email", "Phone", "Address"];
+let formData = {};
+let missingFields = [];
+
+// Get input for each field
+for (let i = 0; i < requiredFields.length; i++) {
+  let field = requiredFields[i];
+  let value = prompt("Enter " + field + ":");
+
+  // If empty or cancelled, treat as missing
+  if (value === null || value.trim() === "") {
+    missingFields.push(field);
+  } else {
+    formData[field] = value.trim();
+  }
+}
+
+// Show result
+let result = "===== FORM VALIDATION =====\n\n";
+
+if (missingFields.length === 0) {
+  result += "All required fields are filled!\n\n";
+  result += "Submitted Data:\n";
+  for (let key in formData) {
+    result += key + " : " + formData[key] + "\n";
+  }
+} else {
+  result += "Form Incomplete!\n\n";
+  result += "Missing Fields:\n";
+  for (let i = 0; i < missingFields.length; i++) {
+    result += (i + 1) + ". " + missingFields[i] + "\n";
+  }
+}
+
+alert(result);
+</script>
+
+
+
+<!-- let form = {
+    name: "Kumar",
+    email: "",
+    phone: "0771234567"
+};
+
+for (let key in form) {
+
+    if (form[key] === "") {
+        console.log(key + " is Missing");
+    }
+    else {
+        console.log(key + " is Filled");
+    }
+} -->

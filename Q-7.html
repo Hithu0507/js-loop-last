@@ -1,0 +1,42 @@
+<script>
+  let employees = [];
+let totalExpense = 0;
+
+// How many employees?
+let count = Number(prompt("Enter number of employees:"));
+
+// Get employee details
+for (let i = 1; i <= count; i++) {
+  let name = prompt("Enter name of Employee " + i + ":");
+  let salary = Number(prompt("Enter salary of " + name + ":"));
+  let status = prompt("Is " + name + " Active? (yes/no):").toLowerCase();
+
+  let active = (status === "yes");
+
+  employees.push({
+    name: name,
+    salary: salary,
+    active: active
+  });
+}
+
+// Process payroll
+let result = "===== PAYROLL PROCESSING =====\n\n";
+
+for (let i = 0; i < employees.length; i++) {
+  let emp = employees[i];
+
+  if (emp.active === false) {
+    result += emp.name + " - SKIPPED (Inactive)\n";
+    continue;
+  }
+
+  result += emp.name + " - Salary: ₹" + emp.salary + "\n";
+  totalExpense += emp.salary;
+}
+
+result += "\n-----------------------------\n";
+result += "Total Expense: ₹" + totalExpense;
+
+alert(result);
+</script>

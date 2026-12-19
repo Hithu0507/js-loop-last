@@ -1,0 +1,41 @@
+<script>
+let products = [];
+let totalQuantity = 0;
+let lowStockList = "";
+
+// Number of products
+let count = Number(prompt("Enter number of products:"));
+
+// Get product details
+for (let i = 1; i <= count; i++) {
+  let name = prompt("Enter Product " + i + " Name:");
+  let qty = Number(prompt("Enter quantity of " + name + ":"));
+
+  products.push({ name: name, quantity: qty });
+  totalQuantity += qty;
+
+  // Low stock if quantity < 10
+  if (qty < 10) {
+    lowStockList += name + " (Qty: " + qty + ")\n";
+  }
+}
+
+// Display result
+let result = "===== WAREHOUSE STOCK AUDIT =====\n\n";
+
+result += "All Products:\n";
+for (let i = 0; i < products.length; i++) {
+  result += (i + 1) + ". " + products[i].name + " - Qty: " + products[i].quantity + "\n";
+}
+
+result += "\n-----------------------------\n";
+result += "Total Quantity: " + totalQuantity + "\n\n";
+
+if (lowStockList === "") {
+  result += "No Low Stock Products";
+} else {
+  result += "Low Stock Products:\n" + lowStockList;
+}
+
+alert(result);
+</script>

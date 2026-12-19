@@ -1,0 +1,42 @@
+<script>
+    let itemCount = Number(prompt("Enter number of items:"));
+let subtotal = 0;
+
+for (let i = 1; i <= itemCount; i++) {
+  let price = Number(prompt("Enter price of item " + i + ":"));
+  let qty = Number(prompt("Enter quantity of item " + i + ":"));
+
+  let itemTotal = price * qty;
+  subtotal += itemTotal;
+
+  alert("Item " + i + " Total: ₹" + itemTotal);
+}
+
+let discountPercent = Number(prompt("Enter Discount Percentage:"));
+let discountAmount = (subtotal * discountPercent) / 100;
+let grandTotal = subtotal - discountAmount;
+
+let result = "===== E-COMMERCE BILL =====\n\n";
+result += "Subtotal        : ₹" + subtotal + "\n";
+result += "Discount (" + discountPercent + "%) : ₹" + discountAmount + "\n";
+result += "---------------------------\n";
+result += "Grand Total     : ₹" + grandTotal;
+
+alert(result);
+</script>
+
+
+<!-- let price = 1000;
+let quantity = 3;
+
+let subtotal = price * quantity;
+
+let discount = subtotal * 10 / 100;
+
+let grandTotal = subtotal - discount;
+
+console.log("Subtotal: " + subtotal);
+
+console.log("Discount: " + discount);
+
+console.log("Grand Total: " + grandTotal); -->

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee ID Generator</title>
+</head>
+<body>
+  <script>
+    let count = 1;
+
+    while (true) {
+      let choice = prompt("1. Generate Employee ID\n2. Exit");
+
+      if (choice === "1") {
+        let empId = "EMP" + String(count).padStart(3, "0");
+        alert("Generated ID: " + empId);
+        count++;
+      } 
+      else if (choice === "2") {
+        alert("Exiting...");
+        break;
+      } 
+      else {
+        alert("Invalid choice! Please enter 1 or 2");
+      }
+    }
+  </script>
+</body>
+</html>

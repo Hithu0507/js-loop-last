@@ -1,0 +1,48 @@
+<script>
+    let statusList = ["Online", "Online", "Online", "Slow", "Online", "Offline"];
+let index = 0;
+
+alert("Server Health Monitoring Started...");
+
+while (true) {
+  let currentStatus = statusList[index];
+
+  alert("Checking Server...\nCurrent Status: " + currentStatus);
+
+  if (currentStatus === "Offline") {
+    alert("Server is OFFLINE!\nMonitoring Stopped.");
+    break;
+  }
+
+  let choice = prompt(
+    "Status: " + currentStatus +
+    "\n\n1. Check Again\n2. Stop Monitoring"
+  );
+
+  if (choice === "1") {
+    index++;
+    if (index >= statusList.length) {
+      index = statusList.length - 1; // stay on last status
+    }
+  } 
+  else if (choice === "2") {
+    alert("Monitoring Stopped by User.");
+    break;
+  } 
+  else {
+    alert("Invalid Choice!");
+  }
+}
+</script>
+
+<!-- let status = ["Online", "Online", "Online", "Offline"];
+
+for (let i = 0; i < status.length; i++) {
+
+    console.log("Server Status: " + status[i]);
+
+    if (status[i] === "Offline") {
+        console.log("Server Stopped");
+        break;
+    }
+} -->

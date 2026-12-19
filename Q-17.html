@@ -1,0 +1,72 @@
+<script>
+    let studentCount = Number(prompt("Enter number of students:"));
+let marks = [];
+let passCount = 0;
+let failCount = 0;
+const passMark = 40;
+
+for (let i = 1; i <= studentCount; i++) {
+  let mark = Number(prompt("Enter marks of Student " + i + ":"));
+
+  while (isNaN(mark) || mark < 0 || mark > 100) {
+    mark = Number(prompt("Invalid! Enter marks (0-100) for Student " + i + ":"));
+  }
+
+  marks.push(mark);
+
+  if (mark >= passMark) {
+    passCount++;
+  } else {
+    failCount++;
+  }
+}
+
+let highest = marks[0];
+let lowest = marks[0];
+
+for (let i = 1; i < marks.length; i++) {
+  if (marks[i] > highest) highest = marks[i];
+  if (marks[i] < lowest) lowest = marks[i];
+}
+
+let result = "===== EXAM RESULT =====\n\n";
+result += "Total Students : " + studentCount + "\n";
+result += "Pass Count     : " + passCount + "\n";
+result += "Fail Count     : " + failCount + "\n";
+result += "Highest Marks  : " + highest + "\n";
+result += "Lowest Marks   : " + lowest;
+
+alert(result);
+</script>
+
+<!-- let marks = [80, 45, 90, 30, 65];
+
+let pass = 0;
+let fail = 0;
+
+let highest = marks[0];
+let lowest = marks[0];
+
+for (let i = 0; i < marks.length; i++) {
+
+    if (marks[i] >= 50) {
+        pass++;
+    }
+    else {
+        fail++;
+    }
+
+    if (marks[i] > highest) {
+        highest = marks[i];
+    }
+
+    if (marks[i] < lowest) {
+        lowest = marks[i];
+    }
+}
+
+console.log("Pass Count: " + pass);
+console.log("Fail Count: " + fail);
+console.log("Highest Marks: " + highest);
+console.log("Lowest Marks: " + lowest); -->
+

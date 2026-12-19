@@ -1,0 +1,45 @@
+<script>
+  let seats = [];
+for (let i = 1; i <= 50; i++) {
+  seats.push("A");   // A = Available, B = Booked
+}
+
+while (true) {
+  let choice = prompt("1. Book a Seat\n2. Exit\n\nEnter your choice:");
+
+  if (choice === "1") {
+    // Compact seat display (10 seats per line)
+    let display = "===== SEAT STATUS =====\n(A = Available, B = Booked)\n\n";
+    
+    for (let i = 0; i < 50; i++) {
+      display += (i + 1) + ":" + seats[i] + "  ";
+      if ((i + 1) % 10 === 0) {
+        display += "\n";
+      }
+    }
+
+    alert(display);
+
+    let seatNo = prompt("Enter Seat Number (1-50):");
+    seatNo = Number(seatNo);
+
+    if (seatNo < 1 || seatNo > 50 || isNaN(seatNo)) {
+      alert("Invalid Seat Number!");
+    } 
+    else if (seats[seatNo - 1] === "B") {
+      alert("Seat " + seatNo + " is already Booked!");
+    } 
+    else {
+      seats[seatNo - 1] = "B";
+      alert("Seat " + seatNo + " Booked Successfully!");
+    }
+  } 
+  else if (choice === "2") {
+    alert("Thank you! Exiting...");
+    break;
+  } 
+  else {
+    alert("Invalid Choice! Please enter 1 or 2");
+  }
+}
+</script>

@@ -1,0 +1,85 @@
+<script>
+    let totalTables = Number(prompt("Enter total number of tables:"));
+let tables = [];
+
+// Initialize all tables as Available
+for (let i = 1; i <= totalTables; i++) {
+  tables.push("Available");
+}
+
+while (true) {
+  let choice = prompt(
+    "1. Occupy a Table\n" +
+    "2. Free a Table\n" +
+    "3. Show Table Status\n" +
+    "4. Exit\n\n" +
+    "Enter your choice:"
+  );
+
+  if (choice === "1") {
+    let tableNo = Number(prompt("Enter Table Number to Occupy (1-" + totalTables + "):"));
+
+    if (tableNo < 1 || tableNo > totalTables || isNaN(tableNo)) {
+      alert("Invalid Table Number!");
+    } else if (tables[tableNo - 1] === "Occupied") {
+      alert("Table " + tableNo + " is already Occupied!");
+    } else {
+      tables[tableNo - 1] = "Occupied";
+      alert("Table " + tableNo + " is now Occupied.");
+    }
+  }
+
+  else if (choice === "2") {
+    let tableNo = Number(prompt("Enter Table Number to Free (1-" + totalTables + "):"));
+
+    if (tableNo < 1 || tableNo > totalTables || isNaN(tableNo)) {
+      alert("Invalid Table Number!");
+    } else if (tables[tableNo - 1] === "Available") {
+      alert("Table " + tableNo + " is already Available!");
+    } else {
+      tables[tableNo - 1] = "Available";
+      alert("Table " + tableNo + " is now Available.");
+    }
+  }
+
+  else if (choice === "3") {
+    let freeCount = 0;
+    let result = "===== TABLE STATUS =====\n\n";
+
+    for (let i = 0; i < tables.length; i++) {
+      result += "Table " + (i + 1) + ": " + tables[i] + "\n";
+      if (tables[i] === "Available") {
+        freeCount++;
+      }
+    }
+
+    result += "\n-------------------------\n";
+    result += "Free Tables: " + freeCount;
+    alert(result);
+  }
+
+  else if (choice === "4") {
+    alert("Exiting...");
+    break;
+  }
+
+  else {
+    alert("Invalid Choice! Please enter 1, 2, 3 or 4");
+  }
+}
+</script>
+
+<!-- let tables = ["Occupied", "Available", "Occupied", "Available", "Available"];
+
+let freeTables = 0;
+
+for (let i = 0; i < tables.length; i++) {
+
+    console.log("Table " + (i + 1) + " - " + tables[i]);
+
+    if (tables[i] === "Available") {
+        freeTables++;
+    }
+}
+
+console.log("Free Tables: " + freeTables); -->

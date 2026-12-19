@@ -1,0 +1,29 @@
+<script>
+    let statuses = ["Ordered", "Packed", "Shipped", "Out for Delivery", "Delivered"];
+let index = 0;
+
+alert("Order Placed Successfully!\nCurrent Status: " + statuses[index]);
+
+while (index < statuses.length - 1) {
+  let choice = prompt(
+    "Current Status: " + statuses[index] +
+    "\n\n1. Update Status\n2. Exit"
+  );
+
+  if (choice === "1") {
+    index++;
+    alert("Status Updated!\nNow: " + statuses[index]);
+  } 
+  else if (choice === "2") {
+    alert("Tracking Stopped.");
+    break;
+  } 
+  else {
+    alert("Invalid Choice!");
+  }
+}
+
+if (index === statuses.length - 1) {
+  alert("Order Delivered Successfully!");
+}
+</script>

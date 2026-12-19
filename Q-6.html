@@ -1,0 +1,23 @@
+<script>
+    let token = 1;
+
+while (true) {
+  let choice = prompt("1. Generate Token\n2. Exit\n\nEnter your choice:");
+
+  if (choice === "1") {
+    if (token > 100) {
+      alert("Token limit reached (Max 100)!");
+    } else {
+      alert("Your Token Number: " + token);
+      token++;
+    }
+  } 
+  else if (choice === "2") {
+    alert("Thank you! Exiting...");
+    break;
+  } 
+  else {
+    alert("Invalid Choice! Please enter 1 or 2");
+  }
+}
+</script>

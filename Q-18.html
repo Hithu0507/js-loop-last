@@ -1,0 +1,75 @@
+<script>
+let seats = [];
+for (let i = 1; i <= 40; i++) {
+  seats.push("Available");
+}
+
+let bookedCount = 0;
+
+while (true) {
+  let choice = prompt(
+    "1. Book a Seat\n" +
+    "2. Show Seat Status\n" +
+    "3. Exit\n\n" +
+    "Enter your choice:"
+  );
+
+  if (choice === "1") {
+    if (bookedCount >= 40) {
+      alert("Bus is Full! No more seats available.");
+      continue;
+    }
+
+    let seatNo = Number(prompt("Enter Seat Number (1-40):"));
+
+    if (seatNo < 1 || seatNo > 40 || isNaN(seatNo)) {
+      alert("Invalid Seat Number!");
+    } 
+    else if (seats[seatNo - 1] === "Booked") {
+      alert("Seat " + seatNo + " is already Booked!");
+    } 
+    else {
+      seats[seatNo - 1] = "Booked";
+      bookedCount++;
+      alert("Seat " + seatNo + " Booked Successfully!\nSeats Booked: " + bookedCount + "/40");
+
+      if (bookedCount === 40) {
+        alert("Bus is now Full! Booking Closed.");
+      }
+    }
+  }
+
+  else if (choice === "2") {
+    let result = "===== BUS SEAT STATUS =====\n(A = Available, B = Booked)\n\n";
+
+    for (let i = 0; i < 40; i++) {
+      let status = seats[i] === "Booked" ? "B" : "A";
+      result += (i + 1) + ":" + status + "  ";
+      if ((i + 1) % 10 === 0) result += "\n";
+    }
+
+    result += "\nBooked: " + bookedCount + " | Available: " + (40 - bookedCount);
+    alert(result);
+  }
+
+  else if (choice === "3") {
+    alert("Exiting...");
+    break;
+  }
+
+  else {
+    alert("Invalid Choice! Please enter 1, 2 or 3");
+  }
+}
+</script>
+
+<!-- let bookedSeats = 0;
+
+while (bookedSeats < 40) {
+
+    bookedSeats++;
+
+    console.log("Seat " + bookedSeats + " Booked");
+}
+
+console.log("Bus is Full"); -->

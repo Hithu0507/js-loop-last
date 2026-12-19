@@ -1,0 +1,48 @@
+<script>
+    let obj = {};
+let count = Number(prompt("How many properties do you want to add?"));
+
+for (let i = 1; i <= count; i++) {
+  let key = prompt("Enter key " + i + ":");
+  let value = prompt("Enter value for " + key + ":");
+  obj[key] = value;
+}
+
+let keys = Object.keys(obj);
+let values = Object.values(obj);
+let entries = Object.entries(obj);
+
+let result = "===== OBJECT PROPERTY INSPECTION =====\n\n";
+
+result += "Keys:\n";
+for (let i = 0; i < keys.length; i++) {
+  result += (i + 1) + ". " + keys[i] + "\n";
+}
+
+result += "\nValues:\n";
+for (let i = 0; i < values.length; i++) {
+  result += (i + 1) + ". " + values[i] + "\n";
+}
+
+result += "\nKey-Value Pairs:\n";
+for (let i = 0; i < entries.length; i++) {
+  result += entries[i][0] + " : " + entries[i][1] + "\n";
+}
+
+alert(result);
+</script>
+
+<!-- let student = {
+    name: "Kumar",
+    age: 22,
+    course: "HNDIT"
+};
+
+for (let key in student) {
+
+    console.log("Key: " + key);
+
+    console.log("Value: " + student[key]);
+
+    console.log(key + " : " + student[key]);
+} -->

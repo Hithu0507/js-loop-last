@@ -1,0 +1,25 @@
+<script>
+  let loanAmount = Number(prompt("Enter Loan Amount:"));
+let emi = Number(prompt("Enter Monthly EMI Amount:"));
+let startMonth = prompt("Enter Starting Month (e.g. January):");
+
+let months = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
+];
+
+let startIndex = months.findIndex(m => m.toLowerCase() === startMonth.toLowerCase());
+if (startIndex === -1) startIndex = 0;
+
+let result = "===== MONTHLY LOAN EMI REMINDER =====\n";
+result += "Loan Amount: ₹" + loanAmount + "\n";
+result += "Monthly EMI: ₹" + emi + "\n\n";
+
+for (let i = 0; i < 12; i++) {
+  let monthIndex = (startIndex + i) % 12;
+  result += (i + 1) + ". " + months[monthIndex] + " - Pay ₹" + emi + "\n";
+}
+
+result += "\nTotal Payable in 12 Months: ₹" + (emi * 12);
+alert(result);
+</script>

@@ -1,0 +1,28 @@
+ <script>
+    let correctPassword = "1234";
+    let attempts = 0;
+    let maxAttempts = 3;
+    let loggedIn = false;
+
+    while (attempts < maxAttempts) {
+      let password = prompt("Enter password:");
+      attempts++; 
+
+      if (password === correctPassword) {
+        alert("Login Successful! Attempts used: " + attempts);
+        console.log("Login Successful");
+        loggedIn = true;
+        break;
+      } else {
+        alert("Wrong Password! Attempts used: " + attempts);
+        console.log("Wrong Password");
+      }
+    }
+
+    console.log("Attempts used: " + attempts);
+
+    if (!loggedIn) {
+      alert("Account Locked! Attempts used: " + attempts);
+      console.log("Account Locked");
+    }
+  </script>

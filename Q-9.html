@@ -1,0 +1,27 @@
+<script>
+    while (true) {
+  let choice = prompt("1. Upload File\n2. Exit\n\nEnter your choice:");
+
+  if (choice === "1") {
+    let fileName = prompt("Enter File Name:");
+    let fileSize = Number(prompt("Enter File Size in MB:"));
+
+    if (isNaN(fileSize) || fileSize <= 0) {
+      alert("Invalid file size!");
+    } 
+    else if (fileSize > 5) {
+      alert("Upload Failed!\nFile \"" + fileName + "\" is larger than 5MB.\nRejected.");
+    } 
+    else {
+      alert("Upload Successful!\nFile: " + fileName + "\nSize: " + fileSize + " MB");
+    }
+  } 
+  else if (choice === "2") {
+    alert("Exiting...");
+    break;
+  } 
+  else {
+    alert("Invalid Choice! Please enter 1 or 2");
+  }
+}
+</script>
